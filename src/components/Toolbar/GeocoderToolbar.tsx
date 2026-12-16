@@ -78,6 +78,7 @@ export const GeocoderToolbar: React.FC<GeocoderToolbarProps> = ({
               <option value="basisregisters">Basisregisters Vlaanderen v2 (Adresmatch)</option>
               <option value="geoloc">Digitaal Vlaanderen Geolocation v4</option>
               <option value="nominatim">OpenStreetMap Nominatim (beperkt tot België)</option>
+              <option value="ngi">NGI Geosearch (IGN, heel België incl. Brussel)</option>
             </select>
           </div>
 

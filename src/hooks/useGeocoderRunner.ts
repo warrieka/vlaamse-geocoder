@@ -11,6 +11,7 @@ import {
   geocodeFlemishGeolocation,
   geocodeBasisregisters,
   geocodeNominatim,
+  geocodeNGI,
   GeocodeAddressParams,
 } from '../services/geocoder';
 
@@ -53,6 +54,8 @@ export function useGeocoderRunner() {
       return geocodeBasisregisters(params, targetCrs);
     } else if (geocoderId === 'nominatim') {
       return geocodeNominatim(params, targetCrs);
+    } else if (geocoderId === 'ngi') {
+      return geocodeNGI(params, targetCrs);
     } else {
       return geocodeFlemishGeolocation(params, targetCrs);
     }
@@ -97,7 +100,8 @@ export function useGeocoderRunner() {
         elapsedMs: 0,
       });
 
-      const delayMs = geocoderId === 'nominatim' ? 1050 : 120; // 1s for OSM policy
+      const delayMs =
+        geocoderId === 'nominatim' ? 1050 : geocoderId === 'ngi' ? 250 : 120; // NGI fair use: <= 5 req/s
 
       for (let i = 0; i < targetRows.length; i++) {
         if (stopRef.current) break;

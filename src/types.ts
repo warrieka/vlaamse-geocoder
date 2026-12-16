@@ -1,4 +1,4 @@
-export type GeocoderId = 'geoloc' | 'basisregisters' | 'nominatim';
+export type GeocoderId = 'geoloc' | 'basisregisters' | 'nominatim' | 'ngi';
 
 export type CrsId = 'EPSG:31370' | 'EPSG:3812' | 'EPSG:4326' | 'EPSG:3857';
 

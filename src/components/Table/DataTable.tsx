@@ -25,7 +25,7 @@ interface DataTableProps {
   activeRowId: string | null;
   onSelectRow: (rowId: string) => void;
   onToggleRowSelect: (rowId: string) => void;
-  onSelectAll: (selected: boolean) => void;
+  onSelectAll: (selected: boolean, visibleRowIds: string[]) => void;
   onOpenPinpoint: (rowId: string) => void;
   onGeocodeSingleRow: (rowId: string) => void;
   onUpdateRowData: (rowId: string, field: string, value: string) => void;
@@ -93,8 +93,8 @@ export const DataTable: React.FC<DataTableProps> = ({
     setCurrentPage(1);
   };
 
-  const allSelected = rows.length > 0 && rows.every((r) => r.selected);
-  const someSelected = rows.some((r) => r.selected) && !allSelected;
+  const allSelected = filteredRows.length > 0 && filteredRows.every((r) => r.selected);
+  const someSelected = filteredRows.some((r) => r.selected) && !allSelected;
 
   const renderStatusBadge = (row: AddressRow) => {
     const res = row.result;
@@ -211,9 +211,13 @@ export const DataTable: React.FC<DataTableProps> = ({
                   ref={(el) => {
                     if (el) el.indeterminate = someSelected;
                   }}
-                  onChange={(e) => onSelectAll(e.target.checked)}
+                  onChange={(e) => onSelectAll(e.target.checked, filteredRows.map((r) => r.id))}
                   className="rounded text-indigo-600 focus:ring-0 cursor-pointer"
-                  title="Alles selecteren / deselecteren"
+                  title={
+                    filteredRows.length !== rows.length
+                      ? `Alles selecteren / deselecteren in huidige filter (${filteredRows.length})`
+                      : 'Alles selecteren / deselecteren'
+                  }
                 />
               </th>
               <th className="py-2.5 px-3 w-20 text-center font-medium">Acties</th>

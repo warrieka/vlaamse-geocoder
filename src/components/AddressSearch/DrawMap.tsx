@@ -8,32 +8,7 @@ import { AddressRecord } from '../../services/addresses';
 import { geocodeFlemishGeolocation } from '../../services/geocoder';
 import { ZoomIn, ZoomOut, Home, X, Check, Undo2 } from 'lucide-react';
 import { AddressSearchInput } from '../Map/AddressSearchInput';
-
-type BasemapType = 'grb' | 'osm' | 'aerial';
-
-const getTileConfig = (type: BasemapType) => {
-  switch (type) {
-    case 'grb':
-      return {
-        url: 'https://geo.api.vlaanderen.be/GRB/wmts/1.0.0/grb_bsk/default/GoogleMapsVL/{z}/{y}/{x}.png',
-        attribution: '&copy; <a href="https://www.vlaanderen.be/digitaal-vlaanderen" target="_blank" rel="noopener">Digitaal Vlaanderen</a>',
-        maxZoom: 20,
-      };
-    case 'aerial':
-      return {
-        url: 'https://geo.api.vlaanderen.be/OMWRGBMRVL/wmts/1.0.0/omwrgbmrvl/default/GoogleMapsVL/{z}/{y}/{x}.png',
-        attribution: '&copy; <a href="https://www.vlaanderen.be/digitaal-vlaanderen" target="_blank" rel="noopener">Digitaal Vlaanderen</a>',
-        maxZoom: 20,
-      };
-    case 'osm':
-    default:
-      return {
-        url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-        maxZoom: 19,
-      };
-  }
-};
+import { getTileConfig, BasemapType } from '../../services/basemaps';
 
 interface DrawMapProps {
   points: LngLat[];
@@ -337,6 +312,15 @@ export const DrawMap: React.FC<DrawMapProps> = ({
             title="Luchtfoto"
           >
             Luchtfoto
+          </button>
+          <button
+            onClick={() => setBasemap('ngi')}
+            className={`px-2.5 py-1 rounded transition-colors ${
+              basemap === 'ngi' ? 'bg-slate-900 text-white font-semibold' : 'text-slate-600 hover:text-slate-900'
+            }`}
+            title="NGI CartoWeb topo (België)"
+          >
+            NGI
           </button>
         </div>
 

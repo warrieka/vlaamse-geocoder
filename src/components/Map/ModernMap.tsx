@@ -5,6 +5,7 @@ import { transformCoords, formatCoordinates } from '../../services/projections';
 import { reverseGeocode, geocodeFlemishGeolocation } from '../../services/geocoder';
 import { MapPin, Home, ZoomIn, ZoomOut, Loader2, Hash, X } from 'lucide-react';
 import { AddressSearchInput } from './AddressSearchInput';
+import { getTileConfig, BasemapType } from '../../services/basemaps';
 
 interface ModernMapProps {
   rows: AddressRow[];
@@ -16,32 +17,6 @@ interface ModernMapProps {
   onSelectRow?: (rowId: string) => void;
   height?: string;
 }
-
-type BasemapType = 'grb' | 'osm' | 'aerial';
-
-const getTileConfig = (type: BasemapType) => {
-  switch (type) {
-    case 'grb':
-      return {
-        url: 'https://geo.api.vlaanderen.be/GRB/wmts/1.0.0/grb_bsk/default/GoogleMapsVL/{z}/{y}/{x}.png',
-        attribution: '&copy; <a href="https://www.vlaanderen.be/digitaal-vlaanderen" target="_blank" rel="noopener">Digitaal Vlaanderen</a>',
-        maxZoom: 20,
-      };
-    case 'aerial':
-      return {
-        url: 'https://geo.api.vlaanderen.be/OMWRGBMRVL/wmts/1.0.0/omwrgbmrvl/default/GoogleMapsVL/{z}/{y}/{x}.png',
-        attribution: '&copy; <a href="https://www.vlaanderen.be/digitaal-vlaanderen" target="_blank" rel="noopener">Digitaal Vlaanderen</a>',
-        maxZoom: 20,
-      };
-    case 'osm':
-    default:
-      return {
-        url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-        maxZoom: 19,
-      };
-  }
-};
 
 export const ModernMap: React.FC<ModernMapProps> = ({
   rows,
@@ -384,6 +359,17 @@ export const ModernMap: React.FC<ModernMapProps> = ({
             title="Luchtfoto satelliet / orthofoto"
           >
             Luchtfoto
+          </button>
+          <button
+            onClick={() => setBasemap('ngi')}
+            className={`px-2.5 py-1 rounded transition-colors ${
+              basemap === 'ngi'
+                ? 'bg-slate-900 text-white shadow-xs font-semibold'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+            title="NGI CartoWeb topo (België)"
+          >
+            NGI
           </button>
         </div>
 

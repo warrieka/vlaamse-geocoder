@@ -201,8 +201,11 @@ export default function App() {
     );
   };
 
-  const handleSelectAll = (selected: boolean) => {
-    setRows((prev) => prev.map((r) => ({ ...r, selected })));
+  const handleSelectAll = (selected: boolean, visibleRowIds: string[]) => {
+    const visibleIds = new Set(visibleRowIds);
+    setRows((prev) =>
+      prev.map((r) => (visibleIds.has(r.id) ? { ...r, selected } : r))
+    );
   };
 
   // Inline edit
